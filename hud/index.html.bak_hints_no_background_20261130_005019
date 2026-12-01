@@ -1,0 +1,494 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap');
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #fff;
+            user-select: none;
+            overflow: hidden;
+            width: 100vw;
+            height: 100vh;
+            background: transparent;
+        }
+
+        /* === ПРАВЫЙ ВЕРХ (ЛОГО, БЕЙДЖИ, ОНЛАЙН) === */
+        .top-right {
+            position: fixed;
+            top: 2.2vh;
+            right: 2.6vh;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 0.6vh;
+            text-shadow: 0 0.2vh 0.8vh rgba(0, 0, 0, 0.9);
+        }
+        .brand-row {
+            display: flex;
+            align-items: center;
+            gap: 0.8vh;
+        }
+        .badge-x2 {
+            background: linear-gradient(135deg, #e65b91, #c9477c);
+            color: #03140d;
+            font-size: 1.05vh;
+            font-weight: 800;
+            padding: 0.25vh 0.65vh;
+            border-radius: 0.45vh;
+            text-shadow: none;
+            box-shadow: 0 0 1vh rgba(16, 185, 129, 0.5);
+        }
+        .logo {
+            font-size: 2.5vh;
+            font-weight: 800;
+            letter-spacing: 0.1vh;
+            line-height: 1;
+        }
+        .logo span { color: #e65b91; }
+
+        .meta {
+            display: flex;
+            align-items: center;
+            gap: 0.8vh;
+            font-size: 1.2vh;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        .srv-tag {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 0.2vh 0.6vh;
+            border-radius: 0.4vh;
+            font-size: 1.05vh;
+            font-weight: 700;
+        }
+        .online-dot {
+            display: inline-block;
+            width: 0.7vh;
+            height: 0.7vh;
+            border-radius: 50%;
+            background: #e65b91;
+            box-shadow: 0 0 0.8vh #e65b91;
+            margin-right: 0.35vh;
+        }
+        .sep { opacity: 0.35; }
+        .muted { color: rgba(255, 255, 255, 0.65); }
+
+        /* === ПОДСКАЗКИ ПО КЛАВИШАМ (СПРАВА ПОД ЛОГО) === */
+        .hints {
+            position: fixed;
+            top: 12vh;
+            right: 2.6vh;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 0.7vh;
+        }
+        .hint-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8vh;
+            font-size: 1.15vh;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.82);
+            text-shadow: 0 0.15vh 0.6vh rgba(0, 0, 0, 0.9);
+        }
+        .key {
+            min-width: 2.3vh;
+            height: 2.3vh;
+            padding: 0 0.55vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(17, 21, 20, 0.82);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            border-radius: 0.45vh;
+            font-size: 1.05vh;
+            font-weight: 800;
+            color: #e65b91;
+            text-shadow: none;
+        }
+
+        /* === НИЖНИЙ ЛЕВЫЙ БЛОК (РЯДОМ С МИНИКАРТОЙ) === */
+        .bottom-left {
+            position: fixed;
+            bottom: 2.2vh;
+            left: calc(15.8vw + 1.5vh);
+            display: flex;
+            flex-direction: column;
+            gap: 0.75vh;
+            text-shadow: 0 0.2vh 0.8vh rgba(0, 0, 0, 0.95);
+        }
+        .top-status {
+            display: flex;
+            align-items: center;
+            gap: 1vh;
+        }
+        .mic-badge {
+            width: 3vh;
+            height: 3vh;
+            border-radius: 0.7vh;
+            background: rgba(17, 21, 20, 0.82);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4vh;
+            text-shadow: none;
+        }
+        .mic-badge.transmitting {
+            background: rgba(16, 185, 129, 0.28);
+            border-color: rgba(16, 185, 129, 0.9);
+            box-shadow: 0 0 1.2vh rgba(16, 185, 129, 0.45);
+            color: #f3a0c1;
+        }
+        .time-line {
+            display: flex;
+            align-items: baseline;
+            gap: 0.7vh;
+        }
+        .time { font-size: 2.1vh; font-weight: 800; }
+        .date { font-size: 1.15vh; font-weight: 600; color: rgba(255, 255, 255, 0.68); }
+
+        .loc-line {
+            border-left: 0.3vh solid #e65b91;
+            padding-left: 1vh;
+        }
+        .zone { font-size: 1.45vh; font-weight: 700; line-height: 1.2; }
+        .street { font-size: 1.15vh; font-weight: 500; color: rgba(255, 255, 255, 0.75); }
+
+        .money-line {
+            display: flex;
+            align-items: baseline;
+            gap: 1.4vh;
+        }
+        .cash { font-size: 1.8vh; font-weight: 800; color: #e65b91; }
+        .bank { font-size: 1.25vh; font-weight: 600; color: rgba(255, 255, 255, 0.78); }
+/* === СПИДОМЕТР === */
+        .speedo {
+            position: fixed;
+            right: 2.8vh;
+            bottom: 2.5vh;
+            width: 25vh;
+            padding: 1.1vh 1.2vh 0.9vh;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            background: linear-gradient(145deg, rgba(13, 18, 24, 0.94), rgba(7, 11, 16, 0.88));
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 1.1vh;
+            box-shadow: 0 0.8vh 2.5vh rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(1.2vh);
+        }
+        .speedo.active { display: flex; }
+        .gauge-wrap { position: relative; width: 22vh; height: 13.5vh; }
+        svg.gauge { width: 100%; height: 100%; overflow: visible; }
+        .gauge-bg {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.12);
+            stroke-width: 8;
+            stroke-linecap: round;
+        }
+        .gauge-fill {
+            fill: none;
+            stroke: #e65b91;
+            stroke-width: 8;
+            stroke-linecap: round;
+            stroke-dasharray: 251;
+            stroke-dashoffset: 251;
+            transition: stroke-dashoffset 0.08s linear;
+            filter: drop-shadow(0 0 5px rgba(32, 214, 160, 0.55));
+        }
+        .speed-center {
+            position: absolute;
+            bottom: 0.6vh;
+            left: 0;
+            right: 0;
+            text-align: center;
+            text-shadow: 0 0.2vh 1vh rgba(0, 0, 0, 0.9);
+        }
+        .speed-val {
+            font-size: 5.2vh;
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: -0.18vh;
+            color: #fff;
+        }
+        .speed-meta {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1vh;
+            margin-top: 0.45vh;
+            font-size: 1.05vh;
+            font-weight: 700;
+            letter-spacing: 0.12vh;
+            color: rgba(255, 255, 255, 0.55);
+        }
+        .gear { color: #e65b91; font-size: 1.25vh; }
+        .veh-status {
+            display: flex;
+            justify-content: center;
+            gap: 1.2vh;
+            width: 100%;
+            padding-top: 0.75vh;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 0.95vh;
+            font-weight: 800;
+            letter-spacing: 0.1vh;
+            color: rgba(255, 255, 255, 0.3);
+        }
+        .veh-status span.on { color: #e65b91; }
+        .veh-status span.warn { color: #f5b942; }
+            /* MAJESTIC-INSPIRED HUD */
+        .top-right {
+            padding: 1.1vh 1.4vh;
+            background: linear-gradient(135deg, rgba(20,20,24,.88), rgba(12,12,16,.76));
+            border: 1px solid rgba(255,255,255,.09);
+            border-radius: .8vh;
+            box-shadow: 0 .5vh 2vh rgba(0,0,0,.22);
+            backdrop-filter: blur(1vh);
+        }
+        .logo {
+            font-size: 2.15vh;
+            letter-spacing: .04vh;
+        }
+        .logo span { color: #e65b91; }
+
+        .hints { gap: .55vh; }
+        .hint-item {
+            padding: .45vh .65vh;
+            background: rgba(15,15,19,.78);
+            border: 1px solid rgba(255,255,255,.07);
+            border-radius: .45vh;
+            font-size: 1.1vh;
+        }
+        .key {
+            background: rgba(230,91,145,.13);
+            border: 1px solid rgba(230,91,145,.32);
+            color: #f0a0bf;
+            border-radius: .35vh;
+        }
+
+        .bottom-left {
+            padding: 0;
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+            backdrop-filter: none;
+            gap: .65vh;
+        }
+        .mic-badge {
+            width: 3.2vh;
+            height: 3.2vh;
+            flex-shrink: 0;
+            background: rgba(255,255,255,.09);
+            border: 1px solid rgba(255,255,255,.2);
+            border-radius: .65vh;
+            color: #fff;
+            font-size: 1.9vh;
+            text-shadow: 0 0 .8vh rgba(255,255,255,.35);
+        }
+        .mic-badge.transmitting {
+            background: rgba(230,91,145,.2);
+            border-color: rgba(230,91,145,.75);
+            color: #ff8fba;
+            box-shadow: 0 0 1vh rgba(230,91,145,.3);
+            text-shadow: 0 0 .8vh rgba(230,91,145,.6);
+        }
+        .loc-line {
+            border-left: none;
+            padding-left: 0;
+        }
+        .cash { color: #e65b91; }
+        .mic-badge {
+            background: rgba(255,255,255,.06);
+            border-color: rgba(255,255,255,.1);
+            border-radius: .55vh;
+        }
+        .mic-badge.transmitting {
+            background: rgba(230,91,145,.18);
+            border-color: rgba(230,91,145,.7);
+            color: #f3a0c1;
+            box-shadow: 0 0 .8vh rgba(230,91,145,.2);
+        }
+        .loc-line { border-left-color: #e65b91; }
+        .cash { color: #f0a0bf; }
+
+        .speedo {
+            background: linear-gradient(145deg, rgba(20,20,24,.94), rgba(10,10,14,.91));
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: .8vh;
+            box-shadow: 0 .6vh 2vh rgba(0,0,0,.3);
+        }
+    
+        /* HUD CLARITY UPDATE */
+        .top-right {
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            backdrop-filter: none !important;
+        }
+
+        .top-right,
+        .top-right *,
+        .bottom-left,
+        .bottom-left * {
+            color: #ffffff;
+            text-shadow: 0 1px 3px rgba(0,0,0,.95), 0 0 5px rgba(0,0,0,.65);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .top-right .logo span,
+        .bottom-left .cash {
+            color: #ff8fba;
+        }
+
+        .mic-badge {
+            width: 3.8vh !important;
+            height: 3.8vh !important;
+            font-size: 2.25vh !important;
+            background: rgba(15,15,19,.35) !important;
+            border: 1px solid rgba(255,255,255,.4) !important;
+            color: #ffffff !important;
+            text-shadow: 0 0 3px #ffffff, 0 1px 3px #000000 !important;
+        }
+
+        .mic-badge.transmitting {
+            background: rgba(230,91,145,.28) !important;
+            border-color: #ff8fba !important;
+            color: #ff9fc4 !important;
+            box-shadow: 0 0 12px rgba(230,91,145,.55) !important;
+        }
+</style>
+</head>
+<body>
+    <!-- Правый верх -->
+    <div class="top-right">
+        <div class="brand-row">
+            
+            <div class="logo">PLITKOKLAD<span> RP</span></div>
+        </div>
+        <div class="meta">
+            <span class="srv-tag">RU #1</span>
+            <span><i class="online-dot"></i><span id="online">1</span>/1000</span>
+            <span class="sep">|</span>
+            <span class="muted">#<span id="sid">1</span></span>
+            <span>[<span id="pid">0</span>]</span>
+        </div>
+    </div>
+
+    <!-- Подсказки по клавишам -->
+    <div class="hints">
+        <div class="hint-item">Меню персонажа <span class="key">M</span></div>
+        <div class="hint-item">Инвентарь <span class="key">I</span></div>
+        <div class="hint-item">Голосовой чат <span class="key">N</span></div>
+        <div class="hint-item">Двигатель <span class="key">B</span></div>
+        <div class="hint-item">Замок авто <span class="key">L</span></div>
+    </div>
+
+    <!-- Нижний левый блок -->
+    <div class="bottom-left">
+        <div class="top-status">
+            <div class="mic-badge" id="micBadge">🎙️</div>
+            <div class="time-line">
+                <div class="time" id="time">12:00</div>
+                <div class="date" id="date">25.11.2026</div>
+            </div>
+        </div>
+        <div class="loc-line">
+            <div class="zone" id="zone">Los Santos</div>
+            <div class="street" id="street">Vinewood Blvd</div>
+        </div>
+        <div class="money-line">
+            <div class="cash">$ <span id="cash">0</span></div>
+            <div class="bank">BANK $ <span id="bank">0</span></div>
+        </div>
+    </div>
+
+    <!-- Спидометр -->
+    <div class="speedo" id="speedo">
+        <div class="gauge-wrap">
+            <svg class="gauge" viewBox="0 0 200 115">
+                <path class="gauge-bg" d="M 20 100 A 80 80 0 0 1 180 100" />
+                <path class="gauge-fill" id="rpmArc" d="M 20 100 A 80 80 0 0 1 180 100" />
+            </svg>
+            <div class="speed-center">
+                <div class="speed-val" id="speed">0</div>
+                <div class="speed-meta">
+                    <span>KM/H</span>
+                    <span class="gear" id="gear">N</span>
+                </div>
+            </div>
+        </div>
+        <div class="veh-status">
+            <span id="ic-engine">ENG</span>
+            <span id="ic-lock">LOCK</span>
+        </div>
+    </div>
+
+    <script>
+        function updateMicState(active) {
+            const mic = document.getElementById('micBadge');
+            if (!mic) return;
+            mic.classList.toggle('transmitting', Boolean(active));
+            mic.title = active ? 'Микрофон включён' : 'Микрофон выключен';
+        }
+        function updateBase(pid, sid, online, cash, bank) {
+            document.getElementById('pid').innerText = pid;
+            document.getElementById('sid').innerText = sid;
+            document.getElementById('online').innerText = online;
+            document.getElementById('cash').innerText = Number(cash).toLocaleString('ru-RU');
+            document.getElementById('bank').innerText = Number(bank).toLocaleString('ru-RU');
+        }
+
+        function updateHud(data) {
+            if (!data) return;
+
+            updateBase(
+                data.id || 0,
+                data.staticId || 0,
+                data.online || 0,
+                data.cash || 0,
+                data.bank || 0
+            );
+        }
+
+        function updateLocation(zone, street) {
+            document.getElementById('zone').innerText = zone;
+            document.getElementById('street').innerText = street;
+        }
+
+        function updateSpeedo(inVeh, speed, rpm, gear, engineOn, locked) {
+            const el = document.getElementById('speedo');
+            if (!inVeh) return el.classList.remove('active');
+            el.classList.add('active');
+
+            document.getElementById('speed').innerText = speed;
+            document.getElementById('gear').innerText = gear === 0 ? (speed > 0 ? 'R' : 'N') : gear;
+
+            const offset = 251 - (251 * Math.min(1, Math.max(0, rpm)));
+            document.getElementById('rpmArc').style.strokeDashoffset = offset;
+
+            document.getElementById('ic-engine').className = engineOn ? 'on' : '';
+            document.getElementById('ic-lock').className = locked ? 'warn' : '';
+        }
+
+        setInterval(() => {
+            const now = new Date();
+            document.getElementById('time').innerText = now.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+            document.getElementById('date').innerText = now.toLocaleDateString('ru-RU');
+        }, 1000);
+    </script>
+</body>
+</html>
+
+
+
+
+
+
